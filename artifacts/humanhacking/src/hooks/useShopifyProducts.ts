@@ -154,8 +154,9 @@ function mapProductNode(node: ShopifyProductNode): ShopifyProduct {
   const variantNode = node.variants.edges[0]?.node ?? null;
   const variantGid = variantNode?.id ?? null;
   const variantNumericId = variantGid ? extractNumericId(variantGid) : null;
+  // Shopify cart permalink: adding variant to cart and proceeding to checkout
   const checkoutUrl = variantNumericId
-    ? `https://${SHOPIFY_DOMAIN}/checkout/cart/add?id=${variantNumericId}&quantity=1&redirect=checkout`
+    ? `https://${SHOPIFY_DOMAIN}/cart/${variantNumericId}:1`
     : null;
 
   return {

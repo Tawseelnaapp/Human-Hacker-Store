@@ -52,9 +52,10 @@ export function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease: "easeOut" }}
           className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary font-mono text-sm mb-8"
+          data-testid="badge-system-online"
         >
           <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
-          SYSTEM_ONLINE
+          HUMAN OPTIMIZATION PROTOCOL
         </motion.div>
 
         <motion.h1
@@ -62,6 +63,7 @@ export function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease: "easeOut", delay: 0.1 }}
           className="text-5xl md:text-7xl lg:text-8xl font-black text-white uppercase tracking-tighter leading-[0.9] mb-6"
+          data-testid="hero-headline"
         >
           Hack Your <br />
           <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-primary to-blue-600">

@@ -4,7 +4,6 @@ import { Button } from "@/components/ui/button";
 
 export function ProductGrid() {
   const { data: products, isLoading, isError } = useShopifyProducts();
-  const SHOPIFY_DOMAIN = import.meta.env.VITE_SHOPIFY_STORE_DOMAIN;
 
   if (isLoading) {
     return (
@@ -105,15 +104,15 @@ export function ProductGrid() {
                 </p>
               </div>
 
-              {product.variantId && product.availableForSale ? (
+              {product.checkoutUrl && product.availableForSale ? (
                 <Button
                   className="w-full bg-primary/10 hover:bg-primary text-primary hover:text-black border border-primary/50 hover:border-primary uppercase font-bold tracking-widest transition-all duration-300 group-hover:glow-blue-intense font-mono rounded-none"
                   onClick={() => {
-                    window.location.href = `https://${SHOPIFY_DOMAIN}/cart/${product.variantId}:1`;
+                    window.location.href = product.checkoutUrl!;
                   }}
                   data-testid={`button-buy-${product.handle}`}
                 >
-                  [ Initialize Protocol ]
+                  Get the Hack
                 </Button>
               ) : (
                 <Button disabled className="w-full bg-white/5 text-muted-foreground border border-white/10 uppercase font-mono rounded-none">

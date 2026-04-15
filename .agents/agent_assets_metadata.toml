@@ -1,0 +1,44 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "nMtMYdRpRgyOU0T0fNJQ9"
+uri = "file://artifacts/humanhacking/public/images/hero-lifestyle.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "cCS4pSsvBi20EQhC5H2GI"
+uri = "file://artifacts/humanhacking/public/images/category-performance.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "JyqxV0Hlf2mmU4C6HWhqO"
+uri = "file://artifacts/humanhacking/public/images/category-recovery.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "_Q-5va_rv8ZkIYcgfYpTQ"
+uri = "file://artifacts/humanhacking/public/images/category-longevity.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "ATKF2LnJ73QpekHabIsUd"
+uri = "file://artifacts/humanhacking/public/images/testimonial-1.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "avCgBEtdNqNLwlffz8YDu"
+uri = "file://artifacts/humanhacking/public/images/testimonial-2.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "UGuW9hWCV_INo5kdr5Ma2"
+uri = "file://artifacts/humanhacking/public/images/testimonial-3.png"
+type = "image"
+title = "generated_image"

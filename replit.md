@@ -16,6 +16,20 @@ pnpm workspace monorepo using TypeScript. Each package manages its own dependenc
 - **API codegen**: Orval (from OpenAPI spec)
 - **Build**: esbuild (CJS bundle)
 
+## HumanHacking.org (artifacts/humanhacking)
+
+Wellness e-commerce storefront at root path `/`.
+
+**Design**: Bright, clean (white/green), Medvi-inspired, Inter font, fully responsive.
+
+**Sections**: Hero → Performance → Recovery → Longevity → Trust/Science → Testimonials → Email Capture → Footer
+
+**Shopify**: `useShopifyProducts` hook — Storefront GraphQL API, biohacking collection query with all-products fallback, `/cart/{variantId}:1` checkout permalinks.
+- Credentials: `VITE_SHOPIFY_STORE_DOMAIN` env var + `VITE_SHOPIFY_STOREFRONT_TOKEN` secret
+- Note: token must be a **Storefront API public access token** (not admin/session token)
+
+**Images**: AI-generated lifestyle images in `public/images/` — hero, 3 category heroes, 3 testimonial headshots.
+
 ## Key Commands
 
 - `pnpm run typecheck` — full typecheck across all packages

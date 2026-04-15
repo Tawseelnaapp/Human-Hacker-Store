@@ -2,116 +2,157 @@ import { motion } from "framer-motion";
 
 export function Hero() {
   return (
-    <section className="relative min-h-[90vh] flex items-center justify-center pt-20 overflow-hidden">
-      {/* Ambient background glows */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[80vw] h-[80vw] md:w-[40vw] md:h-[40vw] bg-primary/20 rounded-full blur-[120px] pointer-events-none" />
-      <div className="absolute bottom-0 left-0 w-[50vw] h-[50vw] bg-blue-900/10 rounded-full blur-[100px] pointer-events-none" />
-
-      {/* Abstract 3D/holographic element built with CSS/Motion */}
-      <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-0">
-        <div className="relative w-[400px] h-[400px] md:w-[600px] md:h-[600px] opacity-40">
-          {[...Array(6)].map((_, i) => (
+    <section className="relative pt-16 min-h-[90vh] bg-gradient-to-br from-white via-green-50/30 to-emerald-50/40 overflow-hidden">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center min-h-[85vh] py-16">
+          {/* Text content */}
+          <div className="order-2 lg:order-1">
             <motion.div
-              key={i}
-              className="absolute inset-0 border border-primary/30 rounded-full"
-              style={{
-                transformOrigin: "center center",
-              }}
-              animate={{
-                rotateX: [0, 360],
-                rotateY: [0, 360],
-                rotateZ: [0, 360],
-                scale: [1, 1.1, 1],
-              }}
-              transition={{
-                duration: 20 + i * 2,
-                repeat: Infinity,
-                ease: "linear",
-                delay: i * -2,
-              }}
-            />
-          ))}
-          <motion.div 
-            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-4 h-4 bg-primary rounded-full shadow-[0_0_40px_10px_rgba(0,163,255,0.8)]"
-            animate={{
-              scale: [1, 1.5, 1],
-              opacity: [0.5, 1, 0.5]
-            }}
-            transition={{
-              duration: 3,
-              repeat: Infinity,
-              ease: "easeInOut"
-            }}
-          />
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6 }}
+              className="inline-flex items-center gap-2 bg-primary/10 text-primary rounded-full px-4 py-1.5 text-xs font-semibold tracking-wider uppercase mb-6"
+            >
+              <span className="w-1.5 h-1.5 rounded-full bg-primary" />
+              Science-Backed Wellness
+            </motion.div>
+
+            <motion.h1
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.1 }}
+              className="text-5xl md:text-6xl lg:text-7xl font-bold text-gray-900 leading-[1.05] mb-6 tracking-tight"
+            >
+              Optimize{" "}
+              <span className="text-primary">Every</span>{" "}
+              System in Your Body
+            </motion.h1>
+
+            <motion.p
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+              className="text-lg text-gray-500 leading-relaxed max-w-xl mb-10"
+            >
+              Premium supplements and recovery tools trusted by athletes, executives, and longevity enthusiasts. Clinically formulated. Third-party tested.
+            </motion.p>
+
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.3 }}
+              className="flex flex-col sm:flex-row gap-4 mb-12"
+            >
+              <a href="#performance" className="btn-primary text-base px-8 py-3.5">
+                Shop Products
+              </a>
+              <a href="#trust" className="btn-outline text-base px-8 py-3.5">
+                Our Science
+              </a>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.8, delay: 0.5 }}
+              className="flex items-center gap-8 pt-8 border-t border-gray-100"
+            >
+              {[
+                { value: "50K+", label: "Happy Customers" },
+                { value: "98%", label: "Satisfaction Rate" },
+                { value: "100%", label: "Third-Party Tested" },
+              ].map((stat) => (
+                <div key={stat.label}>
+                  <div className="text-2xl font-bold text-gray-900">{stat.value}</div>
+                  <div className="text-xs text-gray-500 font-medium">{stat.label}</div>
+                </div>
+              ))}
+            </motion.div>
+          </div>
+
+          {/* Image */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.8, delay: 0.2 }}
+            className="order-1 lg:order-2 relative"
+          >
+            <div className="relative rounded-3xl overflow-hidden shadow-2xl aspect-[4/3] lg:aspect-[3/4]">
+              <img
+                src="/images/hero-lifestyle.png"
+                alt="Healthy woman holding HumanHacking supplements"
+                className="w-full h-full object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-primary/10 to-transparent" />
+            </div>
+
+            {/* Floating trust card */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.8, duration: 0.6 }}
+              className="absolute -bottom-4 -left-4 bg-white rounded-2xl shadow-xl p-4 flex items-center gap-3 border border-gray-100"
+            >
+              <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0">
+                <svg className="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+              </div>
+              <div>
+                <div className="font-semibold text-gray-900 text-sm">Clinically Tested</div>
+                <div className="text-xs text-gray-500">All formulas verified</div>
+              </div>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, y: -20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 1, duration: 0.6 }}
+              className="absolute -top-4 -right-4 bg-white rounded-2xl shadow-xl p-4 flex items-center gap-3 border border-gray-100"
+            >
+              <div className="flex -space-x-2">
+                {[1, 2, 3].map((i) => (
+                  <div key={i} className="w-7 h-7 rounded-full bg-primary/20 border-2 border-white" />
+                ))}
+              </div>
+              <div>
+                <div className="font-semibold text-gray-900 text-sm">50,000+ users</div>
+                <div className="text-xs text-gray-500">and growing daily</div>
+              </div>
+            </motion.div>
+          </motion.div>
         </div>
       </div>
 
-      <div className="relative z-10 max-w-5xl mx-auto px-6 md:px-12 flex flex-col items-center text-center">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
-          className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary font-mono text-sm mb-8"
-          data-testid="badge-system-online"
-        >
-          <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
-          HUMAN OPTIMIZATION PROTOCOL
-        </motion.div>
-
-        <motion.h1
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: "easeOut", delay: 0.1 }}
-          className="text-5xl md:text-7xl lg:text-8xl font-black text-white uppercase tracking-tighter leading-[0.9] mb-6"
-          data-testid="hero-headline"
-        >
-          Hack Your <br />
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-primary to-blue-600">
-            Biology
-          </span>
-        </motion.h1>
-
-        <motion.p
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: "easeOut", delay: 0.2 }}
-          className="text-lg md:text-2xl text-muted-foreground max-w-2xl font-mono leading-relaxed mb-12"
-        >
-          Clinical-grade supplementation and neural devices for the serious self-optimizer. 
-          Stop guessing. Start engineering.
-        </motion.p>
-
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: "easeOut", delay: 0.3 }}
-          className="flex flex-col sm:flex-row gap-4"
-        >
-          <a 
-            href="#products" 
-            className="px-8 py-4 bg-primary text-black font-bold uppercase tracking-widest font-mono hover:bg-white transition-all duration-300 border border-primary glow-blue"
-          >
-            Access Inventory
-          </a>
-          <a 
-            href="#science" 
-            className="px-8 py-4 bg-transparent text-white font-bold uppercase tracking-widest font-mono border border-white/20 hover:border-primary hover:text-primary transition-all duration-300 backdrop-blur-sm"
-          >
-            Read the Data
-          </a>
-        </motion.div>
+      {/* Category quick-nav */}
+      <div className="bg-white border-t border-gray-100 shadow-sm">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-3 divide-x divide-gray-100">
+            {[
+              { label: "Performance", desc: "Energy & Focus", href: "#performance", icon: "⚡" },
+              { label: "Recovery", desc: "Sleep & Restore", href: "#recovery", icon: "🌙" },
+              { label: "Longevity", desc: "Anti-Aging & Vitality", href: "#longevity", icon: "✦" },
+            ].map((cat) => (
+              <a
+                key={cat.href}
+                href={cat.href}
+                className="flex items-center gap-3 px-6 py-5 hover:bg-gray-50 transition-colors group"
+              >
+                <span className="text-2xl">{cat.icon}</span>
+                <div>
+                  <div className="font-semibold text-gray-900 text-sm group-hover:text-primary transition-colors">
+                    {cat.label}
+                  </div>
+                  <div className="text-xs text-gray-500">{cat.desc}</div>
+                </div>
+                <svg className="w-4 h-4 text-gray-300 ml-auto group-hover:text-primary transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                </svg>
+              </a>
+            ))}
+          </div>
+        </div>
       </div>
-
-      {/* Scroll indicator */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1, duration: 1 }}
-        className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
-      >
-        <span className="text-xs font-mono text-muted-foreground uppercase tracking-widest">Scroll</span>
-        <div className="w-[1px] h-12 bg-gradient-to-b from-primary/50 to-transparent" />
-      </motion.div>
     </section>
   );
 }

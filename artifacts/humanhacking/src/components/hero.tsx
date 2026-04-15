@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import heroImage from "@assets/image_1776278717110.png";
+const heroImage = "/images/hero-lifestyle.png";
 
 export function Hero() {
   return (

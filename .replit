@@ -35,3 +35,4 @@ externalPort = 3000
 
 [userenv.shared]
 VITE_SHOPIFY_STORE_DOMAIN = "662f0d-3c.myshopify.com"
+VITE_SHOPIFY_STOREFRONT_TOKEN = "662f0d-3c.myshopify.com"

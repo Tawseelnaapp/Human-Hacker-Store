@@ -1,3 +1,5 @@
+import { Logo } from "@/components/logo";
+
 export function Footer() {
   const year = new Date().getFullYear();
 
@@ -5,11 +7,8 @@ export function Footer() {
     <footer className="bg-gray-900 text-gray-400 py-16 px-4">
       <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-12">
         <div className="md:col-span-2">
-          <div className="flex items-center gap-2 mb-5">
-            <div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center">
-              <span className="text-white font-bold text-sm">HH</span>
-            </div>
-            <span className="text-white font-bold text-lg tracking-tight">HumanHacking</span>
+          <div className="mb-5">
+            <Logo variant="dark" size="sm" />
           </div>
           <p className="text-gray-400 text-sm leading-relaxed max-w-xs mb-6">
             Premium wellness supplements and recovery tools for people serious about their health and performance.

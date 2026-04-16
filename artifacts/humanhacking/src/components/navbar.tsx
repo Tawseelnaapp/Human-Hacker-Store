@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { Logo } from "@/components/logo";
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -26,11 +27,8 @@ export function Navbar() {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
-          <a href="/" className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center">
-              <span className="text-white font-bold text-sm">HH</span>
-            </div>
-            <span className="font-bold text-gray-900 text-lg tracking-tight">HumanHacking</span>
+          <a href="/">
+            <Logo size="sm" />
           </a>
 
           <nav className="hidden md:flex items-center gap-8">

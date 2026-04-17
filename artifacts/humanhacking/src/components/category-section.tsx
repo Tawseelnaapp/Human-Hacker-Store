@@ -11,6 +11,7 @@ interface CategoryConfig {
   accent: string;
   benefits: string[];
   imageLeft?: boolean;
+  productIndexes: number[];
 }
 
 const CATEGORIES: CategoryConfig[] = [
@@ -29,6 +30,7 @@ const CATEGORIES: CategoryConfig[] = [
       "Nootropics stack for peak cognitive output",
     ],
     imageLeft: false,
+    productIndexes: [0, 1, 2, 3],
   },
   {
     id: "recovery",
@@ -45,6 +47,7 @@ const CATEGORIES: CategoryConfig[] = [
       "Professional-grade massage and percussion tools",
     ],
     imageLeft: true,
+    productIndexes: [1, 2, 3, 4],
   },
   {
     id: "longevity",
@@ -61,15 +64,13 @@ const CATEGORIES: CategoryConfig[] = [
       "Telomere-supporting micro-nutrients",
     ],
     imageLeft: false,
+    productIndexes: [2, 3, 4, 5],
   },
 ];
 
-function ProductCard({ product }: { product: ShopifyProduct }) {
+function ProductCard({ product, cardKey }: { product: ShopifyProduct; cardKey: string }) {
   return (
-    <motion.div
-      whileHover={{ y: -4 }}
-      className="product-card"
-    >
+    <motion.div whileHover={{ y: -4 }} className="product-card" key={cardKey}>
       <div className="aspect-square overflow-hidden bg-gray-50">
         {product.imageUrl ? (
           <img
@@ -147,14 +148,13 @@ export function CategorySections() {
 
   return (
     <>
-      {CATEGORIES.map((cat, catIndex) => (
+      {CATEGORIES.map((cat) => (
         <section
           key={cat.id}
           id={cat.id}
           className={`py-24 bg-gradient-to-b ${cat.accent} scroll-mt-16`}
         >
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            {/* Category header split-section */}
             <div className={`grid grid-cols-1 lg:grid-cols-2 gap-16 items-center mb-20 ${cat.imageLeft ? "" : ""}`}>
               <motion.div
                 initial={{ opacity: 0, x: cat.imageLeft ? -30 : 30 }}
@@ -210,7 +210,6 @@ export function CategorySections() {
               </motion.div>
             </div>
 
-            {/* Product grid */}
             <div id={`${cat.id}-products`}>
               <div className="flex items-center justify-between mb-8">
                 <h3 className="text-xl font-bold text-gray-900">
@@ -229,23 +228,21 @@ export function CategorySections() {
                 </div>
               ) : hasProducts ? (
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                  {products!
-                    .slice(catIndex * 4, catIndex * 4 + 4)
-                    .concat(
-                      products!.slice(
-                        catIndex * 4,
-                        catIndex * 4 + Math.max(0, 4 - products!.slice(catIndex * 4, catIndex * 4 + 4).length)
-                      )
-                    )
-                    .slice(0, 4)
-                    .map((product) => (
-                      <ProductCard key={product.id} product={product} />
-                    ))}
+                  {cat.productIndexes.map((productIndex, index) => {
+                    const product = products![productIndex % products!.length];
+                    return (
+                      <ProductCard
+                        key={`${cat.id}-${product.id}-${index}`}
+                        product={product}
+                        cardKey={`${cat.id}-${product.id}-${index}`}
+                      />
+                    );
+                  })}
                 </div>
               ) : (
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
                   {[0, 1, 2, 3].map((i) => (
-                    <PlaceholderCard key={i} index={catIndex * 4 + i} />
+                    <PlaceholderCard key={`${cat.id}-${i}`} index={i} />
                   ))}
                 </div>
               )}

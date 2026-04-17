@@ -1,0 +1,73 @@
+<section class="testimonials-section" id="reviews">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label">{{ section.settings.badge | default: 'Real Results' }}</span>
+      <h2 class="section-title">{{ section.settings.title | default: 'Trusted by thousands' }}</h2>
+      <p class="section-desc">{{ section.settings.description | default: 'Join over 50,000 people who have optimized their performance, recovery, and longevity with HumanHacking.' }}</p>
+    </div>
+
+    <div class="testimonials-grid">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'testimonial' -%}
+          <div class="testimonial-card" {{ block.shopify_attributes }}>
+            <div class="testimonial-stars">★★★★★</div>
+            <p class="testimonial-quote">"{{ block.settings.quote }}"</p>
+            <div class="testimonial-author">
+              {%- if block.settings.avatar != blank -%}
+                <img
+                  class="testimonial-avatar"
+                  src="{{ block.settings.avatar | image_url: width: 80 }}"
+                  alt="{{ block.settings.name }}"
+                  width="40"
+                  height="40"
+                  loading="lazy"
+                >
+              {%- else -%}
+                <div class="testimonial-avatar" style="background:rgba(26,61,43,.1);display:flex;align-items:center;justify-content:center;font-weight:700;color:#1A3D2B;">
+                  {{ block.settings.name | slice: 0 }}
+                </div>
+              {%- endif -%}
+              <div>
+                <div class="testimonial-name">{{ block.settings.name }}</div>
+                <div class="testimonial-role">{{ block.settings.role }}</div>
+              </div>
+            </div>
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Testimonials",
+  "settings": [
+    { "type": "text", "id": "badge", "default": "Real Results", "label": "Badge" },
+    { "type": "text", "id": "title", "default": "Trusted by Thousands", "label": "Title" },
+    { "type": "textarea", "id": "description", "label": "Description" }
+  ],
+  "blocks": [
+    {
+      "type": "testimonial",
+      "name": "Testimonial",
+      "settings": [
+        { "type": "textarea", "id": "quote", "label": "Quote" },
+        { "type": "text", "id": "name", "default": "Customer Name", "label": "Name" },
+        { "type": "text", "id": "role", "default": "Verified Buyer", "label": "Role / Title" },
+        { "type": "image_picker", "id": "avatar", "label": "Avatar image" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Testimonials",
+      "blocks": [
+        { "type": "testimonial", "settings": { "quote": "This changed my mornings completely. I have more energy and focus than ever before.", "name": "Alex M.", "role": "Entrepreneur" } },
+        { "type": "testimonial", "settings": { "quote": "The recovery stack is the real deal. I sleep deeper and wake up feeling genuinely restored.", "name": "Sarah K.", "role": "Marathon Runner" } },
+        { "type": "testimonial", "settings": { "quote": "I've tried dozens of supplements. HumanHacking is the only brand I recommend to my clients.", "name": "Dr. James T.", "role": "Sports Medicine Physician" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

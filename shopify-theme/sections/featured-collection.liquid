@@ -1,0 +1,136 @@
+{%- liquid
+  assign collection = collections[section.settings.collection]
+  assign bg_class = section.settings.bg_class | default: 'bg-perf'
+  assign flip = section.settings.flip_layout
+-%}
+
+<section class="category-section {{ bg_class }}" id="{{ section.settings.section_id | default: 'products' }}">
+  <div class="container">
+
+    <div class="category-intro{% if flip %} flip{% endif %}">
+      <div class="cat-image">
+        <div class="cat-image-wrap">
+          {%- if section.settings.image != blank -%}
+            <img
+              src="{{ section.settings.image | image_url: width: 900 }}"
+              alt="{{ section.settings.image.alt | escape | default: section.settings.heading }}"
+              width="900"
+              height="675"
+              loading="lazy"
+            >
+          {%- elsif collection.image -%}
+            <img
+              src="{{ collection.image | image_url: width: 900 }}"
+              alt="{{ collection.image.alt | escape | default: collection.title }}"
+              width="900"
+              height="675"
+              loading="lazy"
+            >
+          {%- else -%}
+            {{ 'collection-1' | placeholder_svg_tag: 'placeholder-svg' }}
+          {%- endif -%}
+          <div class="cat-badge">{{ section.settings.heading }} Collection</div>
+        </div>
+      </div>
+
+      <div class="cat-content">
+        <span class="section-label">{{ section.settings.heading }}</span>
+        <h2 class="cat-title">{{ section.settings.tagline | default: section.settings.heading }}</h2>
+        <p class="cat-desc">{{ section.settings.description }}</p>
+
+        {%- if section.blocks.size > 0 -%}
+          <ul class="cat-benefits">
+            {%- for block in section.blocks -%}
+              {%- if block.type == 'benefit' -%}
+                <li {{ block.shopify_attributes }}>
+                  <span class="benefit-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+                    </svg>
+                  </span>
+                  <span class="benefit-text">{{ block.settings.text }}</span>
+                </li>
+              {%- endif -%}
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+
+        {%- if collection != blank -%}
+          <a href="{{ collection.url }}" class="btn-primary">Shop {{ section.settings.heading }}</a>
+        {%- endif -%}
+      </div>
+    </div>
+
+    {%- if collection != blank and collection.products_count > 0 -%}
+      <div>
+        <div class="cat-products-header">
+          <h3 class="cat-products-title">{{ section.settings.heading }} Products</h3>
+          {%- if collection != blank -%}
+            <a href="{{ collection.url }}" class="view-all-link">View all →</a>
+          {%- endif -%}
+        </div>
+
+        <div class="product-grid">
+          {%- for product in collection.products limit: section.settings.products_count -%}
+            {% render 'product-card', product: product, lazy: 'lazy' %}
+          {%- endfor -%}
+        </div>
+      </div>
+    {%- endif -%}
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Featured Collection",
+  "settings": [
+    { "type": "text", "id": "section_id", "label": "Section anchor ID", "default": "performance" },
+    { "type": "collection", "id": "collection", "label": "Collection" },
+    { "type": "text", "id": "heading", "default": "Performance", "label": "Heading" },
+    { "type": "text", "id": "tagline", "default": "Unlock Peak Output", "label": "Tagline" },
+    { "type": "textarea", "id": "description", "label": "Description" },
+    { "type": "image_picker", "id": "image", "label": "Section image" },
+    { "type": "checkbox", "id": "flip_layout", "default": false, "label": "Flip image / text layout" },
+    {
+      "type": "select",
+      "id": "bg_class",
+      "label": "Background color",
+      "options": [
+        { "value": "bg-perf", "label": "Green (Performance)" },
+        { "value": "bg-rec",  "label": "Blue (Recovery)" },
+        { "value": "bg-long", "label": "Amber (Longevity)" }
+      ],
+      "default": "bg-perf"
+    },
+    {
+      "type": "range",
+      "id": "products_count",
+      "min": 2,
+      "max": 8,
+      "step": 1,
+      "default": 4,
+      "label": "Number of products to show"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "benefit",
+      "name": "Benefit",
+      "settings": [
+        { "type": "text", "id": "text", "default": "Key benefit point", "label": "Benefit" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Featured Collection",
+      "blocks": [
+        { "type": "benefit", "settings": { "text": "Clinically studied ingredients" } },
+        { "type": "benefit", "settings": { "text": "Third-party tested for purity" } },
+        { "type": "benefit", "settings": { "text": "No fillers, no compromises" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

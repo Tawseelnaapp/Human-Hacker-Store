@@ -1,0 +1,24 @@
+{% comment %}HumanHacking hexagon logo SVG{% endcomment %}
+{% assign logo_color = logo_color | default: '#1A3D2B' %}
+{% assign mark_color = mark_color | default: '#C9B97A' %}
+
+<a href="/" class="logo-wrap" aria-label="{{ shop.name }}">
+  {%- if settings.logo_image != blank -%}
+    <img src="{{ settings.logo_image | image_url: width: settings.logo_width }}"
+         alt="{{ shop.name }}"
+         width="{{ settings.logo_width }}"
+         height="auto"
+         loading="eager">
+  {%- else -%}
+    <svg class="logo-icon" width="36" height="36" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M32 2L60.2487 17.5V48.5L32 64L3.75132 48.5V17.5L32 2Z" fill="{{ logo_color }}"/>
+      <path d="M22 20H27.5V30.5H36.5V20H42V46H36.5V34H27.5V46H22V20Z" fill="{{ mark_color }}"/>
+    </svg>
+    <div class="logo-text">
+      <div class="logo-wordmark">
+        <span class="serif">Human</span><span class="sans">Hacking</span>
+      </div>
+      <div class="logo-tagline">Optimize Every System</div>
+    </div>
+  {%- endif -%}
+</a>

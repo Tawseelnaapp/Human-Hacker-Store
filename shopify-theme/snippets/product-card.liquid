@@ -1,0 +1,44 @@
+{% comment %}
+  Renders a product card.
+  Accepts:
+  - product: {Object} Product Liquid object
+  - lazy: {Boolean} Whether to lazy load image
+{% endcomment %}
+
+<div class="product-card">
+  <a href="{{ product.url }}" class="product-card__image-wrap" aria-label="{{ product.title | escape }}">
+    {%- if product.featured_image -%}
+      <img
+        src="{{ product.featured_image | image_url: width: 600 }}"
+        alt="{{ product.featured_image.alt | escape | default: product.title }}"
+        width="600"
+        height="600"
+        loading="{{ lazy | default: 'lazy' }}"
+      >
+    {%- else -%}
+      <div class="product-card__placeholder">💊</div>
+    {%- endif -%}
+  </a>
+
+  <div class="product-card__body">
+    <h3 class="product-card__title">
+      <a href="{{ product.url }}">{{ product.title }}</a>
+    </h3>
+    <p class="product-card__desc">{{ product.description | strip_html | truncate: 90 }}</p>
+
+    <div class="product-card__footer">
+      <div class="product-card__price">
+        {%- if product.compare_at_price > product.price -%}
+          <span class="compare">{{ product.compare_at_price | money }}</span>
+        {%- endif -%}
+        {{ product.price | money }}
+      </div>
+
+      {%- if product.available -%}
+        <a href="{{ product.url }}" class="product-card__btn">Shop Now</a>
+      {%- else -%}
+        <span class="product-card__btn" style="background:#d1d5db;cursor:not-allowed">Sold Out</span>
+      {%- endif -%}
+    </div>
+  </div>
+</div>

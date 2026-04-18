@@ -20,7 +20,7 @@
           </svg>
           <span class="cart-count" aria-live="polite">{{ cart.item_count }}</span>
         </a>
-        <a href="{{ section.settings.cta_link }}" class="btn-primary">
+        <a href="{{ section.settings.cta_link | default: '/collections/all' }}" class="btn-primary">
           {{ section.settings.cta_label | default: 'Shop Now' }}
         </a>
       </div>
@@ -39,7 +39,7 @@
     {%- for link in section.settings.menu.links -%}
       <a href="{{ link.url }}">{{ link.title }}</a>
     {%- endfor -%}
-    <a href="{{ section.settings.cta_link }}" class="btn-primary">
+    <a href="{{ section.settings.cta_link | default: '/collections/all' }}" class="btn-primary">
       {{ section.settings.cta_label | default: 'Shop Now' }}
     </a>
   </div>

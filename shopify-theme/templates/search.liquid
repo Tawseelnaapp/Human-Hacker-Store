@@ -49,11 +49,10 @@
 
       {%- else -%}
 
+        {%- paginate search.results by 24 -%}
         <p class="search-count">
           {{ search.results_count }} result{%- if search.results_count != 1 -%}s{%- endif -%} found
         </p>
-
-        {%- paginate search.results by 24 -%}
         <div class="collection-product-grid">
           {%- for item in search.results -%}
             {%- if item.object_type == 'product' -%}

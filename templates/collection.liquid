@@ -1,0 +1,34 @@
+<div class="page-spacer"></div>
+
+<div class="collection-header">
+  <div class="container">
+    <span class="section-label">{{ collection.title }}</span>
+    <h1 class="collection-title">{{ collection.title }}</h1>
+    {%- if collection.description != blank -%}
+      <p class="collection-desc">{{ collection.description }}</p>
+    {%- endif -%}
+  </div>
+</div>
+
+<div class="collection-grid">
+  <div class="container">
+    {%- if collection.products_count > 0 -%}
+      <div class="collection-product-grid">
+        {%- for product in collection.products -%}
+          {% render 'product-card', product: product, lazy: 'lazy' %}
+        {%- endfor -%}
+      </div>
+
+      {%- if paginate.pages > 1 -%}
+        <div style="text-align:center;margin-top:3rem;">
+          {{ paginate | default_pagination }}
+        </div>
+      {%- endif -%}
+    {%- else -%}
+      <div style="text-align:center;padding:5rem 0;color:#6b7280;">
+        <p style="font-size:1.1rem;margin-bottom:1rem;">No products found in this collection.</p>
+        <a href="/collections/all" class="btn-primary">View All Products</a>
+      </div>
+    {%- endif -%}
+  </div>
+</div>

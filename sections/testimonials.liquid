@@ -2,13 +2,14 @@
   <div class="container">
     <div class="section-header">
       <span class="section-label">{{ section.settings.badge | default: 'Real Results' }}</span>
-      <h2 class="section-title">{{ section.settings.title | default: 'Trusted by thousands' }}</h2>
+      <h2 class="section-title">{{ section.settings.title | default: 'Trusted by Thousands' }}</h2>
       <p class="section-desc">{{ section.settings.description | default: 'Join over 50,000 people who have optimized their performance, recovery, and longevity with HumanHacking.' }}</p>
     </div>
 
     <div class="testimonials-grid">
       {%- for block in section.blocks -%}
         {%- if block.type == 'testimonial' -%}
+          {%- assign loop_index = forloop.index -%}
           <div class="testimonial-card" {{ block.shopify_attributes }}>
             <div class="testimonial-stars">★★★★★</div>
             <p class="testimonial-quote">"{{ block.settings.quote }}"</p>
@@ -23,9 +24,18 @@
                   loading="lazy"
                 >
               {%- else -%}
-                <div class="testimonial-avatar" style="background:rgba(26,61,43,.1);display:flex;align-items:center;justify-content:center;font-weight:700;color:#1A3D2B;">
-                  {{ block.settings.name | slice: 0 }}
-                </div>
+                {%- case loop_index -%}
+                  {%- when 1 -%}
+                    <img class="testimonial-avatar" src="{{ 'testimonial-1.png' | asset_url }}" alt="{{ block.settings.name }}" width="40" height="40" loading="lazy">
+                  {%- when 2 -%}
+                    <img class="testimonial-avatar" src="{{ 'testimonial-2.png' | asset_url }}" alt="{{ block.settings.name }}" width="40" height="40" loading="lazy">
+                  {%- when 3 -%}
+                    <img class="testimonial-avatar" src="{{ 'testimonial-3.png' | asset_url }}" alt="{{ block.settings.name }}" width="40" height="40" loading="lazy">
+                  {%- else -%}
+                    <div class="testimonial-avatar" style="background:rgba(26,61,43,.1);display:flex;align-items:center;justify-content:center;font-weight:700;color:#1A3D2B;font-size:1rem;">
+                      {{ block.settings.name | slice: 0 }}
+                    </div>
+                {%- endcase -%}
               {%- endif -%}
               <div>
                 <div class="testimonial-name">{{ block.settings.name }}</div>
@@ -55,7 +65,7 @@
         { "type": "textarea", "id": "quote", "label": "Quote" },
         { "type": "text", "id": "name", "default": "Customer Name", "label": "Name" },
         { "type": "text", "id": "role", "default": "Verified Buyer", "label": "Role / Title" },
-        { "type": "image_picker", "id": "avatar", "label": "Avatar image" }
+        { "type": "image_picker", "id": "avatar", "label": "Avatar image (replaces default)" }
       ]
     }
   ],

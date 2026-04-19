@@ -1,0 +1,71 @@
+<section class="email-section" id="email-signup">
+  <div class="container">
+    <div class="email-inner">
+      <div class="email-badge">{{ section.settings.badge | default: 'Early Access — Limited Spots' }}</div>
+
+      <h2 class="email-title">
+        {{ section.settings.title | default: "Join 50,000+ people who are" }}
+        <br>
+        <span class="dim">{{ section.settings.title_dim | default: "optimizing their bodies" }}</span>
+      </h2>
+
+      <p class="email-desc">{{ section.settings.description | default: 'Get early access to new products, exclusive member pricing, and science-backed wellness content delivered to your inbox.' }}</p>
+
+      <div class="email-form-wrap">
+        {%- form 'customer', id: 'email-capture-form' -%}
+          <input type="hidden" name="contact[tags]" value="newsletter">
+          <div class="email-form">
+            <input
+              type="email"
+              name="contact[email]"
+              class="email-input"
+              placeholder="Enter your email address"
+              required
+              autocomplete="email"
+            >
+            <button type="submit" class="email-submit">
+              {{ section.settings.cta | default: 'Get Early Access' }}
+            </button>
+          </div>
+        {%- endform -%}
+      </div>
+
+      <div class="email-success">
+        <p style="color:white;font-weight:700;font-size:1.1rem;margin-bottom:.5rem;">You're in!</p>
+        <p style="color:rgba(255,255,255,.7)">Check your inbox for a confirmation and your welcome discount.</p>
+      </div>
+
+      <p class="email-note">{{ section.settings.note | default: 'No spam, ever. Unsubscribe anytime.' }}</p>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const form = document.getElementById('email-capture-form');
+    if (!form) return;
+    form.addEventListener('submit', function () {
+      setTimeout(function () {
+        const wrap = form.closest('.email-form-wrap');
+        const success = document.querySelector('.email-success');
+        if (wrap) wrap.classList.add('hide');
+        if (success) success.classList.add('show');
+      }, 300);
+    });
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Email Signup",
+  "settings": [
+    { "type": "text", "id": "badge", "default": "Early Access — Limited Spots", "label": "Badge" },
+    { "type": "text", "id": "title", "default": "Join 50,000+ people who are", "label": "Title line 1" },
+    { "type": "text", "id": "title_dim", "default": "optimizing their bodies", "label": "Title line 2 (dimmed)" },
+    { "type": "textarea", "id": "description", "label": "Description" },
+    { "type": "text", "id": "cta", "default": "Get Early Access", "label": "Button text" },
+    { "type": "text", "id": "note", "default": "No spam, ever. Unsubscribe anytime.", "label": "Fine print" }
+  ],
+  "presets": [{ "name": "Email Signup" }]
+}
+{% endschema %}

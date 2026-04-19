@@ -55,28 +55,32 @@
           </ul>
         {%- endif -%}
 
-        {%- if collection != blank -%}
-          <a href="{{ collection.url }}" class="btn-primary">Shop {{ section.settings.heading }}</a>
-        {%- endif -%}
+        <a href="{{ section.settings.cta_link | default: collection.url | default: '/collections/all' }}" class="btn-primary">{{ section.settings.cta_label | default: 'Shop ' | append: section.settings.heading }}</a>
       </div>
     </div>
 
-    {%- if collection != blank and collection.products_count > 0 -%}
-      <div>
-        <div class="cat-products-header">
-          <h3 class="cat-products-title">{{ section.settings.heading }} Products</h3>
-          {%- if collection != blank -%}
-            <a href="{{ collection.url }}" class="view-all-link">View all →</a>
-          {%- endif -%}
-        </div>
+    <div>
+      <div class="cat-products-header">
+        <h3 class="cat-products-title">{{ section.settings.heading }} Products</h3>
+        <a href="{{ section.settings.cta_link | default: collection.url | default: '/collections/all' }}" class="view-all-link">View all →</a>
+      </div>
 
+      {%- if collection != blank and collection.products_count > 0 -%}
         <div class="product-grid">
           {%- for product in collection.products limit: section.settings.products_count -%}
             {% render 'product-card', product: product, lazy: 'lazy' %}
           {%- endfor -%}
         </div>
-      </div>
-    {%- endif -%}
+      {%- else -%}
+        <div class="product-grid">
+          {%- for block in section.blocks limit: section.settings.products_count -%}
+            {%- if block.type == 'product_fallback' -%}
+              {% render 'product-card', fallback_title: block.settings.title, fallback_desc: block.settings.description, fallback_price: block.settings.price, fallback_url: block.settings.url, fallback_image: block.settings.image %}
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
 
   </div>
 </section>
@@ -90,6 +94,8 @@
     { "type": "text", "id": "heading", "default": "Performance", "label": "Heading" },
     { "type": "text", "id": "tagline", "default": "Unlock Peak Output", "label": "Tagline" },
     { "type": "textarea", "id": "description", "label": "Description" },
+    { "type": "text", "id": "cta_label", "default": "Shop", "label": "Button label" },
+    { "type": "url", "id": "cta_link", "label": "Button link" },
     { "type": "image_picker", "id": "image", "label": "Section image" },
     { "type": "checkbox", "id": "flip_layout", "default": false, "label": "Flip image / text layout" },
     {
@@ -120,6 +126,17 @@
       "settings": [
         { "type": "text", "id": "text", "default": "Key benefit point", "label": "Benefit" }
       ]
+    },
+    {
+      "type": "product_fallback",
+      "name": "Fallback product card",
+      "settings": [
+        { "type": "text", "id": "title", "default": "Sample Product", "label": "Title" },
+        { "type": "textarea", "id": "description", "default": "A sample product card shown until real products are added in Shopify.", "label": "Description" },
+        { "type": "text", "id": "price", "default": "$59.99", "label": "Price" },
+        { "type": "url", "id": "url", "label": "Link" },
+        { "type": "image_picker", "id": "image", "label": "Image" }
+      ]
     }
   ],
   "presets": [
@@ -128,7 +145,11 @@
       "blocks": [
         { "type": "benefit", "settings": { "text": "Clinically studied ingredients" } },
         { "type": "benefit", "settings": { "text": "Third-party tested for purity" } },
-        { "type": "benefit", "settings": { "text": "No fillers, no compromises" } }
+        { "type": "benefit", "settings": { "text": "No fillers, no compromises" } },
+        { "type": "product_fallback", "settings": { "title": "Alpha Focus Stack", "description": "Premium nootropic blend for sustained mental clarity and focus.", "price": "$79.99", "url": "/collections/all" } },
+        { "type": "product_fallback", "settings": { "title": "Clean Energy Complex", "description": "Crash-free energy with adaptogens and B-vitamin complex.", "price": "$54.99", "url": "/collections/all" } },
+        { "type": "product_fallback", "settings": { "title": "Deep Sleep Formula", "description": "Magnesium, glycine, and ashwagandha for restorative sleep.", "price": "$49.99", "url": "/collections/all" } },
+        { "type": "product_fallback", "settings": { "title": "Longevity NMN+", "description": "Cellular energy and vitality support for long-term wellness.", "price": "$89.99", "url": "/collections/all" } }
       ]
     }
   ]

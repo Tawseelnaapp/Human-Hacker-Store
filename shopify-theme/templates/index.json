@@ -26,9 +26,13 @@
         "b1": { "type": "benefit", "settings": { "text": "Clean, crash-free energy that lasts all day" } },
         "b2": { "type": "benefit", "settings": { "text": "Enhanced focus and mental clarity" } },
         "b3": { "type": "benefit", "settings": { "text": "Pre-workout optimization and muscle pump" } },
-        "b4": { "type": "benefit", "settings": { "text": "Nootropics stack for peak cognitive output" } }
+        "b4": { "type": "benefit", "settings": { "text": "Nootropics stack for peak cognitive output" } },
+        "p1": { "type": "product_fallback", "settings": { "title": "Alpha Focus Stack", "description": "Premium nootropic blend for sustained mental clarity and focus.", "price": "$79.99", "url": "/collections/performance" } },
+        "p2": { "type": "product_fallback", "settings": { "title": "Clean Energy Complex", "description": "Crash-free energy with adaptogens and B-vitamin complex.", "price": "$54.99", "url": "/collections/performance" } },
+        "p3": { "type": "product_fallback", "settings": { "title": "Pre-Workout Pro", "description": "Performance-grade pre-workout with citrulline and beta-alanine.", "price": "$64.99", "url": "/collections/performance" } },
+        "p4": { "type": "product_fallback", "settings": { "title": "Longevity NMN+", "description": "Cellular energy support and vitality for long-term wellness.", "price": "$89.99", "url": "/collections/longevity" } }
       },
-      "block_order": ["b1", "b2", "b3", "b4"],
+      "block_order": ["b1", "b2", "b3", "b4", "p1", "p2", "p3", "p4"],
       "settings": {
         "section_id": "performance",
         "collection": "performance",
@@ -37,7 +41,9 @@
         "description": "Fuel your mind and body with precision-formulated supplements designed for sustained energy, mental clarity, and athletic edge — without the crash.",
         "bg_class": "bg-perf",
         "flip_layout": false,
-        "products_count": 4
+        "products_count": 4,
+        "cta_label": "Shop Performance",
+        "cta_link": "/collections/performance"
       }
     },
     "recovery": {
@@ -46,18 +52,24 @@
         "b1": { "type": "benefit", "settings": { "text": "Deep sleep support for full overnight recovery" } },
         "b2": { "type": "benefit", "settings": { "text": "Muscle recovery supplements with proven ingredients" } },
         "b3": { "type": "benefit", "settings": { "text": "Back and spine support devices" } },
-        "b4": { "type": "benefit", "settings": { "text": "Professional-grade massage and percussion tools" } }
+        "b4": { "type": "benefit", "settings": { "text": "Professional-grade massage and percussion tools" } },
+        "p1": { "type": "product_fallback", "settings": { "title": "Deep Sleep Formula", "description": "Magnesium, glycine, and ashwagandha for restorative sleep.", "price": "$49.99", "url": "/collections/recovery" } },
+        "p2": { "type": "product_fallback", "settings": { "title": "Muscle Recovery +", "description": "BCAA and collagen matrix for accelerated muscle repair.", "price": "$69.99", "url": "/collections/recovery" } },
+        "p3": { "type": "product_fallback", "settings": { "title": "Therapy Roll System", "description": "Physical therapy tools to keep your body moving well.", "price": "$59.99", "url": "/collections/recovery" } },
+        "p4": { "type": "product_fallback", "settings": { "title": "Recovery Pro Bundle", "description": "Everything you need for complete post-training recovery.", "price": "$99.99", "url": "/collections/recovery" } }
       },
-      "block_order": ["b1", "b2", "b3", "b4"],
+      "block_order": ["b1", "b2", "b3", "b4", "p1", "p2", "p3", "p4"],
       "settings": {
         "section_id": "recovery",
         "collection": "recovery",
         "heading": "Recovery",
-        "tagline": "Restore. Rebuild. Repeat.",
-        "description": "Sleep deeper, recover faster, and move without pain. Our recovery line combines sleep aids, muscle repair supplements, and physical therapy tools.",
+        "tagline": "Restore. Rebuild. Repeat."
+,        "description": "Sleep deeper, recover faster, and move without pain. Our recovery line combines sleep aids, muscle repair supplements, and physical therapy tools.",
         "bg_class": "bg-rec",
         "flip_layout": true,
-        "products_count": 4
+        "products_count": 4,
+        "cta_label": "Shop Recovery",
+        "cta_link": "/collections/recovery"
       }
     },
     "longevity": {
@@ -66,9 +78,13 @@
         "b1": { "type": "benefit", "settings": { "text": "Cellular health and NAD+ precursors" } },
         "b2": { "type": "benefit", "settings": { "text": "Antioxidant and inflammation support" } },
         "b3": { "type": "benefit", "settings": { "text": "Hormone-balancing vitamin stacks" } },
-        "b4": { "type": "benefit", "settings": { "text": "Telomere-supporting micro-nutrients" } }
+        "b4": { "type": "benefit", "settings": { "text": "Telomere-supporting micro-nutrients" } },
+        "p1": { "type": "product_fallback", "settings": { "title": "Longevity NMN+", "description": "Cellular energy and vitality support for long-term wellness.", "price": "$89.99", "url": "/collections/longevity" } },
+        "p2": { "type": "product_fallback", "settings": { "title": "Antioxidant Shield", "description": "Powerful antioxidant support for daily longevity routines.", "price": "$74.99", "url": "/collections/longevity" } },
+        "p3": { "type": "product_fallback", "settings": { "title": "Vitality Stack", "description": "Hormone and metabolism support for healthy aging.", "price": "$84.99", "url": "/collections/longevity" } },
+        "p4": { "type": "product_fallback", "settings": { "title": "Age-Defy Bundle", "description": "A complete longevity routine in one simple system.", "price": "$109.99", "url": "/collections/longevity" } }
       },
-      "block_order": ["b1", "b2", "b3", "b4"],
+      "block_order": ["b1", "b2", "b3", "b4", "p1", "p2", "p3", "p4"],
       "settings": {
         "section_id": "longevity",
         "collection": "longevity",
@@ -77,7 +93,9 @@
         "description": "Invest in your future self with cellular health supplements, anti-aging compounds, and vitality stacks trusted by longevity researchers.",
         "bg_class": "bg-long",
         "flip_layout": false,
-        "products_count": 4
+        "products_count": 4,
+        "cta_label": "Shop Longevity",
+        "cta_link": "/collections/longevity"
       }
     },
     "testimonials": {

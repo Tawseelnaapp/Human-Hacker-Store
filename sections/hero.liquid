@@ -1,0 +1,120 @@
+<section class="hero-section">
+  <div class="container">
+    <div class="hero-inner">
+      <div class="hero-content">
+        <div class="hero-badge">{{ section.settings.badge | default: 'Science-Backed Wellness' }}</div>
+
+        <h1 class="hero-title">
+          {{ section.settings.title | default: 'Optimize <span class="accent">Every</span> System in Your Body' }}
+        </h1>
+
+        <p class="hero-desc">{{ section.settings.description | default: 'Premium supplements and recovery tools trusted by athletes, executives, and longevity enthusiasts. Clinically formulated. Third-party tested.' }}</p>
+
+        <div class="hero-ctas">
+          <a href="{{ section.settings.primary_cta_link | default: '/collections/all' }}" class="btn-primary">
+            {{ section.settings.primary_cta | default: 'Shop Products' }}
+          </a>
+          <a href="{{ section.settings.secondary_cta_link | default: '#trust' }}" class="btn-outline">
+            {{ section.settings.secondary_cta | default: 'Our Science' }}
+          </a>
+        </div>
+
+        <div class="hero-stats">
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'stat' -%}
+              <div {{ block.shopify_attributes }}>
+                <div class="hero-stat-value">{{ block.settings.value }}</div>
+                <div class="hero-stat-label">{{ block.settings.label }}</div>
+              </div>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      </div>
+
+      <div class="hero-image-wrap">
+        {%- if section.settings.image != blank -%}
+          <img
+            src="{{ section.settings.image | image_url: width: 900 }}"
+            alt="{{ section.settings.image.alt | escape | default: shop.name }}"
+            width="900"
+            height="1200"
+            loading="eager"
+          >
+        {%- else -%}
+          {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-svg' }}
+        {%- endif -%}
+        <div class="hero-image-overlay"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="category-strip">
+    <div class="container">
+      <div class="category-strip-inner">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'category_link' -%}
+            <a href="{{ block.settings.url }}" class="category-strip-item" {{ block.shopify_attributes }}>
+              <span class="strip-icon">{{ block.settings.icon | default: '⚡' }}</span>
+              <div>
+                <div class="strip-label">{{ block.settings.label }}</div>
+                <div class="strip-sublabel">{{ block.settings.sublabel }}</div>
+              </div>
+              <svg class="strip-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M9 5l7 7-7 7"/>
+              </svg>
+            </a>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Hero",
+  "settings": [
+    { "type": "text", "id": "badge", "default": "Science-Backed Wellness", "label": "Badge text" },
+    { "type": "richtext", "id": "title", "default": "<p>Optimize <span class=\"accent\">Every</span> System in Your Body</p>", "label": "Heading" },
+    { "type": "textarea", "id": "description", "default": "Premium supplements and recovery tools trusted by athletes, executives, and longevity enthusiasts. Clinically formulated. Third-party tested.", "label": "Description" },
+    { "type": "text", "id": "primary_cta", "default": "Shop Products", "label": "Primary button label" },
+    { "type": "url", "id": "primary_cta_link", "default": "/collections/all", "label": "Primary button link" },
+    { "type": "text", "id": "secondary_cta", "default": "Our Science", "label": "Secondary button label" },
+    { "type": "url", "id": "secondary_cta_link", "label": "Secondary button link" },
+    { "type": "image_picker", "id": "image", "label": "Hero image" }
+  ],
+  "blocks": [
+    {
+      "type": "stat",
+      "name": "Stat",
+      "settings": [
+        { "type": "text", "id": "value", "default": "50K+", "label": "Value" },
+        { "type": "text", "id": "label", "default": "Happy Customers", "label": "Label" }
+      ]
+    },
+    {
+      "type": "category_link",
+      "name": "Category Link",
+      "settings": [
+        { "type": "text", "id": "icon", "default": "⚡", "label": "Icon (emoji)" },
+        { "type": "text", "id": "label", "default": "Performance", "label": "Label" },
+        { "type": "text", "id": "sublabel", "default": "Energy & Focus", "label": "Sub-label" },
+        { "type": "url", "id": "url", "label": "Link" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero",
+      "blocks": [
+        { "type": "stat", "settings": { "value": "50K+", "label": "Happy Customers" } },
+        { "type": "stat", "settings": { "value": "98%", "label": "Satisfaction Rate" } },
+        { "type": "stat", "settings": { "value": "100%", "label": "Third-Party Tested" } },
+        { "type": "category_link", "settings": { "icon": "⚡", "label": "Performance", "sublabel": "Energy & Focus", "url": "/collections/performance" } },
+        { "type": "category_link", "settings": { "icon": "🌙", "label": "Recovery", "sublabel": "Sleep & Restore", "url": "/collections/recovery" } },
+        { "type": "category_link", "settings": { "icon": "✦", "label": "Longevity", "sublabel": "Anti-Aging & Vitality", "url": "/collections/longevity" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

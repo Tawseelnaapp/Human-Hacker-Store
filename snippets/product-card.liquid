@@ -1,76 +1,68 @@
-{% comment %}
-  Renders a product card.
-  Accepts:
-  - product: {Object} Product Liquid object (optional)
-  - lazy: {Boolean} Whether to lazy load image
-  - fallback_image: {Object} Optional Shopify image picker object
-  - fallback_title: {String} Fallback title when no product
-  - fallback_desc: {String} Fallback description when no product
-  - fallback_price: {String} Fallback price when no product
-  - fallback_url: {String} Fallback URL when no product
-  - placeholder_icon: {String} Emoji icon for placeholder (default 💊)
-{% endcomment %}
+{%- liquid
+  assign card_product = product
+  assign card_title = fallback_title | default: card_product.title
+  assign card_desc = fallback_desc | default: card_product.metafields.custom.short_description | default: card_product.description | strip_html | truncate: 80
+  assign card_price = fallback_price | default: card_product.price_min | money
+  assign card_url = fallback_url | default: card_product.url | default: '#'
+  assign card_image = fallback_image | default: card_product.featured_image
+  assign card_asset = fallback_asset
 
-{%- assign card_url   = product.url   | default: fallback_url   | default: '#' -%}
-{%- assign card_title = product.title | default: fallback_title | default: 'Coming Soon' -%}
-{%- assign card_price = product.price | money | default: fallback_price | default: '$–' -%}
-
-{%- if product.description != blank -%}
-  {%- assign card_desc = product.description | strip_html | truncate: 90 -%}
-{%- elsif fallback_desc != blank -%}
-  {%- assign card_desc = fallback_desc -%}
-{%- else -%}
-  {%- assign card_desc = 'Premium wellness product, clinically formulated for optimal results.' -%}
-{%- endif -%}
-
-{%- assign icon = placeholder_icon | default: '💊' -%}
-
-<div class="product-card">
-  <a href="{{ card_url }}" class="product-card__image-wrap" aria-label="{{ card_title | escape }}">
-    {%- if product.featured_image -%}
+  case card_title
+    when 'Alpha Focus Stack'
+      assign card_icon = '🧠'
+      assign card_icon_label = 'Focus'
+    when 'Clean Energy Complex'
+      assign card_icon = '⚡'
+      assign card_icon_label = 'Energy'
+    when 'Deep Sleep Formula'
+      assign card_icon = '🌙'
+      assign card_icon_label = 'Recovery'
+    when 'Longevity NMN+'
+      assign card_icon = '✦'
+      assign card_icon_label = 'Longevity'
+    else
+      assign card_icon = '💊'
+      assign card_icon_label = 'Wellness'
+  endcase
+-%}
+<article class="product-card">
+  <a href="{{ card_url }}" class="product-card__image-wrap" aria-label="{{ card_title }}">
+    {%- if card_image -%}
       <img
-        src="{{ product.featured_image | image_url: width: 600 }}"
-        alt="{{ product.featured_image.alt | escape | default: card_title }}"
-        width="600"
-        height="600"
+        src="{{ card_image | image_url: width: 600 }}"
+        alt="{{ card_image.alt | escape | default: card_title }}"
+        width="600" height="600"
         loading="{{ lazy | default: 'lazy' }}"
       >
-    {%- elsif fallback_image != blank -%}
+    {%- elsif card_asset -%}
       <img
-        src="{{ fallback_image | image_url: width: 600 }}"
-        alt="{{ fallback_image.alt | escape | default: card_title }}"
-        width="600"
-        height="600"
+        src="{{ card_asset | asset_url }}"
+        alt="{{ card_title }}"
+        width="600" height="600"
         loading="{{ lazy | default: 'lazy' }}"
       >
     {%- else -%}
       <div class="product-card__placeholder">
-        <div class="product-card__placeholder-icon">{{ icon }}</div>
-        <div class="product-card__placeholder-label">{{ card_title | split: ' ' | first }}</div>
+        <span class="product-card__placeholder-icon">{{ card_icon }}</span>
+        <span class="product-card__placeholder-label">{{ card_icon_label }}</span>
       </div>
     {%- endif -%}
   </a>
-
   <div class="product-card__body">
     <h3 class="product-card__title">
       <a href="{{ card_url }}">{{ card_title }}</a>
     </h3>
-    <p class="product-card__desc">{{ card_desc }}</p>
-
+    {%- if card_desc != blank -%}
+      <p class="product-card__desc">{{ card_desc }}</p>
+    {%- endif -%}
     <div class="product-card__footer">
-      <div class="product-card__price">
-        {%- if product.compare_at_price and product.compare_at_price > product.price -%}
-          <span class="compare">{{ product.compare_at_price | money }}</span>
+      <span class="product-card__price">
+        {%- if card_product.compare_at_price_min > card_product.price_min -%}
+          <span class="compare">{{ card_product.compare_at_price_min | money }}</span>
         {%- endif -%}
         {{ card_price }}
-      </div>
-      <a href="{{ card_url }}" class="product-card__btn">
-        {%- if product != blank and product.available == false -%}
-          Sold Out
-        {%- else -%}
-          Shop Now
-        {%- endif -%}
-      </a>
+      </span>
+      <a href="{{ card_url }}" class="product-card__btn">Add to Cart</a>
     </div>
   </div>
-</div>
+</article>

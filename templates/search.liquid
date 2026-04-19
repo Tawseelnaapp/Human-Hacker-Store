@@ -1,0 +1,91 @@
+<div class="page-spacer"></div>
+
+<div class="search-header">
+  <div class="container">
+    <span class="section-label">Search</span>
+    <h1 class="search-title">
+      {%- if search.performed -%}
+        Results for &ldquo;{{ search.terms | escape }}&rdquo;
+      {%- else -%}
+        Search our store
+      {%- endif -%}
+    </h1>
+
+    <form action="/search" method="get" class="search-form" role="search">
+      <input type="hidden" name="type" value="product">
+      <div class="search-form__row">
+        <input
+          type="search"
+          name="q"
+          value="{{ search.terms | escape }}"
+          placeholder="Search for supplements, stacks, wellness..."
+          class="search-form__input"
+          aria-label="Search"
+          autocomplete="off"
+        >
+        <button type="submit" class="search-form__btn" aria-label="Submit search">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
+          </svg>
+          Search
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="search-results">
+  <div class="container">
+    {%- if search.performed -%}
+
+      {%- if search.results_count == 0 -%}
+        <div class="search-no-results">
+          <p class="search-no-results__msg">No results found for &ldquo;{{ search.terms | escape }}&rdquo;.</p>
+          <p class="search-no-results__hint">Try a different keyword or browse our collections below.</p>
+          <div class="search-no-results__actions">
+            <a href="/collections/all" class="btn-primary">Shop All Products</a>
+          </div>
+        </div>
+
+      {%- else -%}
+
+        {%- paginate search.results by 24 -%}
+        <p class="search-count">
+          {{ search.results_count }} result{%- if search.results_count != 1 -%}s{%- endif -%} found
+        </p>
+        <div class="collection-product-grid">
+          {%- for item in search.results -%}
+            {%- if item.object_type == 'product' -%}
+              {% render 'product-card', product: item, lazy: 'lazy' %}
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+
+        {%- if paginate.pages > 1 -%}
+          <div class="search-pagination">
+            {{ paginate | default_pagination }}
+          </div>
+        {%- endif -%}
+        {%- endpaginate -%}
+
+      {%- endif -%}
+
+    {%- else -%}
+
+      <div class="search-empty-state">
+        <p>Enter a search term above to find products.</p>
+        <div class="search-empty-state__suggestions">
+          <p class="search-empty-state__label">Try searching for:</p>
+          <div class="error-404__links">
+            <a href="/search?type=product&q=performance">Performance</a>
+            <a href="/search?type=product&q=recovery">Recovery</a>
+            <a href="/search?type=product&q=longevity">Longevity</a>
+            <a href="/search?type=product&q=sleep">Sleep</a>
+            <a href="/search?type=product&q=focus">Focus</a>
+          </div>
+        </div>
+      </div>
+
+    {%- endif -%}
+  </div>
+</div>

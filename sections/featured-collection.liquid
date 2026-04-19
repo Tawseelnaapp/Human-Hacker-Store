@@ -2,6 +2,17 @@
   assign collection = collections[section.settings.collection]
   assign bg_class = section.settings.bg_class | default: 'bg-perf'
   assign flip = section.settings.flip_layout
+
+  case section.settings.heading
+    when 'Performance'
+      assign default_asset = 'category-performance.png'
+    when 'Recovery'
+      assign default_asset = 'category-recovery.png'
+    when 'Longevity'
+      assign default_asset = 'category-longevity.png'
+    else
+      assign default_asset = 'category-performance.png'
+  endcase
 -%}
 
 <section class="category-section {{ bg_class }}" id="{{ section.settings.section_id | default: 'products' }}">
@@ -27,7 +38,13 @@
               loading="lazy"
             >
           {%- else -%}
-            {{ 'collection-1' | placeholder_svg_tag: 'placeholder-svg' }}
+            <img
+              src="{{ default_asset | asset_url }}"
+              alt="{{ section.settings.heading }} supplements"
+              width="900"
+              height="675"
+              loading="lazy"
+            >
           {%- endif -%}
           <div class="cat-badge">{{ section.settings.heading }} Collection</div>
         </div>
@@ -55,28 +72,41 @@
           </ul>
         {%- endif -%}
 
-        {%- if collection != blank -%}
-          <a href="{{ collection.url }}" class="btn-primary">Shop {{ section.settings.heading }}</a>
-        {%- endif -%}
+        <a href="{{ section.settings.cta_link | default: collection.url | default: '/collections/all' }}" class="btn-primary">
+          {{ section.settings.cta_label | default: 'Shop ' | append: section.settings.heading }}
+        </a>
       </div>
     </div>
 
-    {%- if collection != blank and collection.products_count > 0 -%}
-      <div>
-        <div class="cat-products-header">
-          <h3 class="cat-products-title">{{ section.settings.heading }} Products</h3>
-          {%- if collection != blank -%}
-            <a href="{{ collection.url }}" class="view-all-link">View all →</a>
-          {%- endif -%}
-        </div>
+    <div>
+      <div class="cat-products-header">
+        <h3 class="cat-products-title">{{ section.settings.heading }} Products</h3>
+        <a href="{{ section.settings.cta_link | default: collection.url | default: '/collections/all' }}" class="view-all-link">View all →</a>
+      </div>
 
+      {%- if collection != blank and collection.products_count > 0 -%}
         <div class="product-grid">
           {%- for product in collection.products limit: section.settings.products_count -%}
             {% render 'product-card', product: product, lazy: 'lazy' %}
           {%- endfor -%}
         </div>
-      </div>
-    {%- endif -%}
+      {%- else -%}
+        <div class="product-grid">
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'product_fallback' -%}
+              {% render 'product-card',
+                fallback_title: block.settings.title,
+                fallback_desc: block.settings.description,
+                fallback_price: block.settings.price,
+                fallback_url: block.settings.url,
+                fallback_image: block.settings.image,
+                fallback_asset: block.settings.asset_name
+              %}
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
 
   </div>
 </section>
@@ -90,7 +120,9 @@
     { "type": "text", "id": "heading", "default": "Performance", "label": "Heading" },
     { "type": "text", "id": "tagline", "default": "Unlock Peak Output", "label": "Tagline" },
     { "type": "textarea", "id": "description", "label": "Description" },
-    { "type": "image_picker", "id": "image", "label": "Section image" },
+    { "type": "text", "id": "cta_label", "default": "Shop", "label": "Button label" },
+    { "type": "url", "id": "cta_link", "label": "Button link" },
+    { "type": "image_picker", "id": "image", "label": "Section image (replaces default)" },
     { "type": "checkbox", "id": "flip_layout", "default": false, "label": "Flip image / text layout" },
     {
       "type": "select",
@@ -120,6 +152,17 @@
       "settings": [
         { "type": "text", "id": "text", "default": "Key benefit point", "label": "Benefit" }
       ]
+    },
+    {
+      "type": "product_fallback",
+      "name": "Sample product card",
+      "settings": [
+        { "type": "text", "id": "title", "default": "Sample Product", "label": "Title" },
+        { "type": "textarea", "id": "description", "default": "A premium wellness product for the HumanHacking system.", "label": "Description" },
+        { "type": "text", "id": "price", "default": "$59.99", "label": "Price" },
+        { "type": "url", "id": "url", "label": "Link" },
+        { "type": "image_picker", "id": "image", "label": "Product image" }
+      ]
     }
   ],
   "presets": [
@@ -128,7 +171,11 @@
       "blocks": [
         { "type": "benefit", "settings": { "text": "Clinically studied ingredients" } },
         { "type": "benefit", "settings": { "text": "Third-party tested for purity" } },
-        { "type": "benefit", "settings": { "text": "No fillers, no compromises" } }
+        { "type": "benefit", "settings": { "text": "No fillers, no compromises" } },
+        { "type": "product_fallback", "settings": { "title": "Alpha Focus Stack", "description": "Premium nootropic blend for sustained mental clarity and focus.", "price": "$79.99" } },
+        { "type": "product_fallback", "settings": { "title": "Clean Energy Complex", "description": "Crash-free energy with adaptogens and B-vitamin complex.", "price": "$54.99" } },
+        { "type": "product_fallback", "settings": { "title": "Deep Sleep Formula", "description": "Magnesium, glycine, and ashwagandha for restorative sleep.", "price": "$49.99" } },
+        { "type": "product_fallback", "settings": { "title": "Longevity NMN+", "description": "Cellular energy and vitality support for long-term wellness.", "price": "$89.99" } }
       ]
     }
   ]

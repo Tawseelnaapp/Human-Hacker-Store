@@ -1,0 +1,108 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "blocks": {
+        "stat-1": { "type": "stat", "settings": { "value": "50K+", "label": "Happy Customers" } },
+        "stat-2": { "type": "stat", "settings": { "value": "98%", "label": "Satisfaction Rate" } },
+        "stat-3": { "type": "stat", "settings": { "value": "100%", "label": "Third-Party Tested" } },
+        "cat-1": { "type": "category_link", "settings": { "icon": "⚡", "label": "Performance", "sublabel": "Energy & Focus", "url": "/collections/performance" } },
+        "cat-2": { "type": "category_link", "settings": { "icon": "🌙", "label": "Recovery", "sublabel": "Sleep & Restore", "url": "/collections/recovery" } },
+        "cat-3": { "type": "category_link", "settings": { "icon": "✦", "label": "Longevity", "sublabel": "Anti-Aging & Vitality", "url": "/collections/longevity" } }
+      },
+      "block_order": ["stat-1", "stat-2", "stat-3", "cat-1", "cat-2", "cat-3"],
+      "settings": {
+        "badge": "Science-Backed Wellness",
+        "title": "<p>Optimize <span class=\"accent\">Every</span> System in Your Body</p>",
+        "description": "Premium supplements and recovery tools trusted by athletes, executives, and longevity enthusiasts. Clinically formulated. Third-party tested.",
+        "primary_cta": "Shop Products",
+        "primary_cta_link": "/collections/all",
+        "secondary_cta": "Our Science"
+      }
+    },
+    "performance": {
+      "type": "featured-collection",
+      "blocks": {
+        "b1": { "type": "benefit", "settings": { "text": "Clean, crash-free energy that lasts all day" } },
+        "b2": { "type": "benefit", "settings": { "text": "Enhanced focus and mental clarity" } },
+        "b3": { "type": "benefit", "settings": { "text": "Pre-workout optimization and muscle pump" } },
+        "b4": { "type": "benefit", "settings": { "text": "Nootropics stack for peak cognitive output" } }
+      },
+      "block_order": ["b1", "b2", "b3", "b4"],
+      "settings": {
+        "section_id": "performance",
+        "collection": "performance",
+        "heading": "Performance",
+        "tagline": "Unlock Peak Output",
+        "description": "Fuel your mind and body with precision-formulated supplements designed for sustained energy, mental clarity, and athletic edge — without the crash.",
+        "bg_class": "bg-perf",
+        "flip_layout": false,
+        "products_count": 4
+      }
+    },
+    "recovery": {
+      "type": "featured-collection",
+      "blocks": {
+        "b1": { "type": "benefit", "settings": { "text": "Deep sleep support for full overnight recovery" } },
+        "b2": { "type": "benefit", "settings": { "text": "Muscle recovery supplements with proven ingredients" } },
+        "b3": { "type": "benefit", "settings": { "text": "Back and spine support devices" } },
+        "b4": { "type": "benefit", "settings": { "text": "Professional-grade massage and percussion tools" } }
+      },
+      "block_order": ["b1", "b2", "b3", "b4"],
+      "settings": {
+        "section_id": "recovery",
+        "collection": "recovery",
+        "heading": "Recovery",
+        "tagline": "Restore. Rebuild. Repeat.",
+        "description": "Sleep deeper, recover faster, and move without pain. Our recovery line combines sleep aids, muscle repair supplements, and physical therapy tools.",
+        "bg_class": "bg-rec",
+        "flip_layout": true,
+        "products_count": 4
+      }
+    },
+    "longevity": {
+      "type": "featured-collection",
+      "blocks": {
+        "b1": { "type": "benefit", "settings": { "text": "Cellular health and NAD+ precursors" } },
+        "b2": { "type": "benefit", "settings": { "text": "Antioxidant and inflammation support" } },
+        "b3": { "type": "benefit", "settings": { "text": "Hormone-balancing vitamin stacks" } },
+        "b4": { "type": "benefit", "settings": { "text": "Telomere-supporting micro-nutrients" } }
+      },
+      "block_order": ["b1", "b2", "b3", "b4"],
+      "settings": {
+        "section_id": "longevity",
+        "collection": "longevity",
+        "heading": "Longevity",
+        "tagline": "Age Slower. Live Better.",
+        "description": "Invest in your future self with cellular health supplements, anti-aging compounds, and vitality stacks trusted by longevity researchers.",
+        "bg_class": "bg-long",
+        "flip_layout": false,
+        "products_count": 4
+      }
+    },
+    "testimonials": {
+      "type": "testimonials",
+      "blocks": {
+        "t1": { "type": "testimonial", "settings": { "quote": "This changed my mornings completely. I have more energy and focus than ever before.", "name": "Alex M.", "role": "Entrepreneur" } },
+        "t2": { "type": "testimonial", "settings": { "quote": "The recovery stack is the real deal. I sleep deeper and wake up feeling genuinely restored.", "name": "Sarah K.", "role": "Marathon Runner" } },
+        "t3": { "type": "testimonial", "settings": { "quote": "I've tried dozens of supplements. HumanHacking is the only brand I recommend to my clients.", "name": "Dr. James T.", "role": "Sports Medicine Physician" } }
+      },
+      "block_order": ["t1", "t2", "t3"],
+      "settings": {
+        "badge": "Real Results",
+        "title": "Trusted by Thousands",
+        "description": "Join over 50,000 people who have optimized their performance, recovery, and longevity with HumanHacking."
+      }
+    },
+    "email-signup": {
+      "type": "email-signup",
+      "settings": {
+        "badge": "Early Access — Limited Spots",
+        "title": "Join 50,000+ people who are",
+        "title_dim": "optimizing their bodies",
+        "cta": "Get Early Access"
+      }
+    }
+  },
+  "order": ["hero", "performance", "recovery", "longevity", "testimonials", "email-signup"]
+}

@@ -13,11 +13,10 @@
       "block_order": ["stat-1", "stat-2", "stat-3", "cat-1", "cat-2", "cat-3"],
       "settings": {
         "badge": "Science-Backed Wellness",
-        "title": "<p>Optimize <span class=\"accent\">Every</span> System in Your Body</p>",
-        "description": "Premium supplements and recovery tools trusted by athletes, executives, and longevity enthusiasts. Clinically formulated. Third-party tested.",
         "primary_cta": "Shop Products",
         "primary_cta_link": "/collections/all",
-        "secondary_cta": "Our Science"
+        "secondary_cta": "Our Science",
+        "secondary_cta_link": "#email-signup"
       }
     },
     "performance": {
@@ -30,7 +29,7 @@
         "p1": { "type": "product_fallback", "settings": { "title": "Alpha Focus Stack", "description": "Premium nootropic blend for sustained mental clarity and focus.", "price": "$79.99", "url": "/collections/performance" } },
         "p2": { "type": "product_fallback", "settings": { "title": "Clean Energy Complex", "description": "Crash-free energy with adaptogens and B-vitamin complex.", "price": "$54.99", "url": "/collections/performance" } },
         "p3": { "type": "product_fallback", "settings": { "title": "Pre-Workout Pro", "description": "Performance-grade pre-workout with citrulline and beta-alanine.", "price": "$64.99", "url": "/collections/performance" } },
-        "p4": { "type": "product_fallback", "settings": { "title": "Longevity NMN+", "description": "Cellular energy support and vitality for long-term wellness.", "price": "$89.99", "url": "/collections/longevity" } }
+        "p4": { "type": "product_fallback", "settings": { "title": "Cognitive Edge", "description": "Sustained nootropic support for all-day mental sharpness.", "price": "$69.99", "url": "/collections/performance" } }
       },
       "block_order": ["b1", "b2", "b3", "b4", "p1", "p2", "p3", "p4"],
       "settings": {
@@ -63,8 +62,8 @@
         "section_id": "recovery",
         "collection": "recovery",
         "heading": "Recovery",
-        "tagline": "Restore. Rebuild. Repeat."
-,        "description": "Sleep deeper, recover faster, and move without pain. Our recovery line combines sleep aids, muscle repair supplements, and physical therapy tools.",
+        "tagline": "Restore. Rebuild. Repeat.",
+        "description": "Sleep deeper, recover faster, and move without pain. Our recovery line combines sleep aids, muscle repair supplements, and physical therapy tools.",
         "bg_class": "bg-rec",
         "flip_layout": true,
         "products_count": 4,

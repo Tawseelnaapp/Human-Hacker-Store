@@ -5,7 +5,11 @@
         <div class="hero-badge">{{ section.settings.badge | default: 'Science-Backed Wellness' }}</div>
 
         <h1 class="hero-title">
-          {{ section.settings.title | default: 'Optimize <span class="accent">Every</span> System in Your Body' }}
+          {%- if section.settings.title != blank -%}
+            {{ section.settings.title }}
+          {%- else -%}
+            Optimize <span class="accent">Every</span> System in Your Body
+          {%- endif -%}
         </h1>
 
         <p class="hero-desc">{{ section.settings.description | default: 'Premium supplements and recovery tools trusted by athletes, executives, and longevity enthusiasts. Clinically formulated. Third-party tested.' }}</p>
@@ -14,7 +18,7 @@
           <a href="{{ section.settings.primary_cta_link | default: '/collections/all' }}" class="btn-primary">
             {{ section.settings.primary_cta | default: 'Shop Products' }}
           </a>
-          <a href="{{ section.settings.secondary_cta_link | default: '#trust' }}" class="btn-outline">
+          <a href="{{ section.settings.secondary_cta_link | default: '#email-signup' }}" class="btn-outline">
             {{ section.settings.secondary_cta | default: 'Our Science' }}
           </a>
         </div>
@@ -40,16 +44,14 @@
             height="1200"
             loading="eager"
           >
-        {%- elsif section.settings.image_url != blank -%}
+        {%- else -%}
           <img
-            src="{{ section.settings.image_url }}"
-            alt="{{ section.settings.image_alt | escape | default: shop.name }}"
+            src="{{ 'hero-lifestyle.png' | asset_url }}"
+            alt="HumanHacking wellness lifestyle"
             width="900"
             height="1200"
             loading="eager"
           >
-        {%- else -%}
-          {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-svg' }}
         {%- endif -%}
         <div class="hero-image-overlay"></div>
       </div>
@@ -83,15 +85,13 @@
   "name": "Hero",
   "settings": [
     { "type": "text", "id": "badge", "default": "Science-Backed Wellness", "label": "Badge text" },
-    { "type": "richtext", "id": "title", "default": "<p>Optimize <span class=\"accent\">Every</span> System in Your Body</p>", "label": "Heading" },
+    { "type": "richtext", "id": "title", "default": "<p>Optimize Every System in Your Body</p>", "label": "Heading" },
     { "type": "textarea", "id": "description", "default": "Premium supplements and recovery tools trusted by athletes, executives, and longevity enthusiasts. Clinically formulated. Third-party tested.", "label": "Description" },
     { "type": "text", "id": "primary_cta", "default": "Shop Products", "label": "Primary button label" },
     { "type": "url", "id": "primary_cta_link", "default": "/collections/all", "label": "Primary button link" },
     { "type": "text", "id": "secondary_cta", "default": "Our Science", "label": "Secondary button label" },
     { "type": "url", "id": "secondary_cta_link", "label": "Secondary button link" },
-    { "type": "image_picker", "id": "image", "label": "Hero image" },
-    { "type": "url", "id": "image_url", "label": "Default hero image URL" },
-    { "type": "text", "id": "image_alt", "label": "Hero image alt text" }
+    { "type": "image_picker", "id": "image", "label": "Hero image (replaces default)" }
   ],
   "blocks": [
     {

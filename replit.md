@@ -30,6 +30,14 @@ Wellness e-commerce storefront at root path `/`.
 
 **Images**: AI-generated lifestyle images in `public/images/` — hero, 3 category heroes, 3 testimonial headshots.
 
+## EdgeQuote (artifacts/edgequote)
+
+HVAC proposal & energy report platform (Phase 1 MVP): rep auth + CRM +
+equipment catalog + proposal wizard, and a public token-accessed proposal page
+(`/p/:token`) with animated savings charts and accept/signature flow. Express 5
+API + Vite React client in one package; needs `DATABASE_URL`. See
+`artifacts/edgequote/README.md` for run/seed instructions.
+
 ## Key Commands
 
 - `pnpm run typecheck` — full typecheck across all packages

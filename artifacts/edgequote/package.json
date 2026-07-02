@@ -1,0 +1,47 @@
+{
+  "name": "@workspace/edgequote",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "NODE_ENV=development tsx server/index.ts",
+    "dev:client": "vite --config vite.config.ts --host 0.0.0.0",
+    "build": "vite build --config vite.config.ts",
+    "start": "NODE_ENV=production tsx server/index.ts",
+    "db:push": "drizzle-kit push --config ./drizzle.config.ts",
+    "db:seed": "tsx server/seed.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "connect-pg-simple": "^10.0.0",
+    "drizzle-orm": "catalog:",
+    "express": "^5",
+    "express-session": "^1.18.1",
+    "pg": "^8.20.0",
+    "tsx": "catalog:",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "catalog:",
+    "@tanstack/react-query": "catalog:",
+    "@types/connect-pg-simple": "^7.0.3",
+    "@types/express": "^5.0.6",
+    "@types/express-session": "^1.18.0",
+    "@types/node": "catalog:",
+    "@types/pg": "^8.18.0",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "@vitejs/plugin-react": "catalog:",
+    "clsx": "catalog:",
+    "drizzle-kit": "^0.31.9",
+    "framer-motion": "catalog:",
+    "lucide-react": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "recharts": "^2.15.2",
+    "tailwind-merge": "catalog:",
+    "tailwindcss": "catalog:",
+    "vite": "catalog:",
+    "wouter": "^3.3.5"
+  }
+}
